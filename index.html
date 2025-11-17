@@ -1,0 +1,2261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slice Coin - $SLICE | Premium Cryptocurrency</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://i.postimg.cc/V63R3CM8/IMG-6614.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            filter: blur(8px) brightness(0.3);
+            z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                rgba(0, 0, 0, 0.8) 0%, 
+                rgba(0, 0, 0, 0.6) 50%, 
+                rgba(0, 0, 0, 0.8) 100%);
+            z-index: -1;
+        }
+
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ff6b35;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            transition: all 0.1s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: #ff6b35;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='4' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(255,107,53,0.6) 0%, rgba(255,107,53,0) 70%);
+            border-radius: 50%;
+            animation: float-particle 25s infinite;
+        }
+
+        @keyframes float-particle {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.2;
+            }
+            50% {
+                transform: translate(120px, -120px) scale(1.8);
+                opacity: 0.5;
+            }
+        }
+
+        .pizza-slice-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-slice {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            opacity: 0;
+            animation: float-slice 15s infinite;
+        }
+
+        @keyframes float-slice {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(30px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+            transition: all 0.4s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: translateX(10px);
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(255, 107, 53, 0.5);
+            animation: logo-pulse 4s ease-in-out infinite;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        @keyframes logo-pulse {
+            0%, 100% { 
+                box-shadow: 0 0 40px rgba(255, 107, 53, 0.5);
+                transform: rotate(0deg) scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 60px rgba(255, 107, 53, 0.8);
+                transform: rotate(5deg) scale(1.05);
+            }
+        }
+
+        .ticker {
+            color: #ff6b35;
+            font-weight: 800;
+            margin-left: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #ff6b35;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b35;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 150px 40px 100px;
+            z-index: 2;
+        }
+
+        .hero-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255, 107, 53, 0.15) 0%, transparent 70%);
+            animation: pulse-glow 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { 
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 0.8;
+            }
+        }
+
+        .pizza-drawing {
+            position: absolute;
+            top: 15%;
+            right: 10%;
+            width: 250px;
+            height: 250px;
+            opacity: 0.3;
+        }
+
+        .pizza-circle {
+            stroke: #ff6b35;
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 785;
+            stroke-dashoffset: 785;
+            animation: draw-pizza 3s ease-out forwards infinite;
+        }
+
+        @keyframes draw-pizza {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .pizza-slice-draw {
+            stroke: #f7931e;
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 200;
+            stroke-dashoffset: 200;
+            animation: draw-slice 2s ease-out 1s forwards infinite;
+        }
+
+        @keyframes draw-slice {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .hero h1 {
+            font-size: 100px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #ff6b35 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            animation: slideDown 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-100px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 28px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.8);
+            animation: fadeInUp 1.4s ease-out 0.3s both;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            margin-bottom: 50px;
+            max-width: 750px;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 300;
+            animation: fadeInUp 1.4s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            align-items: center;
+            width: 100%;
+            max-width: 600px;
+            animation: fadeInUp 1.4s ease-out 0.8s both;
+        }
+
+        .ca-container {
+            background: transparent;
+            padding: 20px 40px;
+            border-radius: 0;
+            border-top: 1px solid rgba(255, 107, 53, 0.3);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.3);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            width: 100%;
+            position: relative;
+        }
+
+        .ca-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background: rgba(255, 107, 53, 0.05);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .ca-container:hover::before {
+            width: 100%;
+        }
+
+        .ca-container:hover {
+            border-color: #ff6b35;
+        }
+
+        .ca-label {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .ca-address {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #ff6b35;
+            font-weight: 600;
+            word-break: break-all;
+            letter-spacing: 0.5px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 18px 40px;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: transparent;
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            border: 2px solid #ff6b35;
+            color: #ff6b35;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover {
+            color: white;
+        }
+
+        .btn-primary:hover::before {
+            left: 0;
+        }
+
+        .btn-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-secondary:hover {
+            border-color: #ff6b35;
+            color: #ff6b35;
+        }
+
+        .section {
+            padding: 120px 80px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-title {
+            font-size: 56px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 80px;
+            background: linear-gradient(135deg, #ffffff, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .chat-chart-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .chat-container, .chart-container {
+            background: rgba(10, 10, 10, 0.7);
+            border: 1px solid rgba(255, 107, 53, 0.2);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+
+        .chat-header, .chart-header {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 20px 25px;
+            border-bottom: 1px solid rgba(255, 107, 53, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header h3, .chart-header h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ff6b35;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .online-count {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .online-indicator {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            animation: pulse-online 2s infinite;
+        }
+
+        @keyframes pulse-online {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(255, 107, 53, 0.5);
+            border-radius: 3px;
+        }
+
+        .message {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 2px solid rgba(255, 107, 53, 0.3);
+            border-radius: 4px;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .message-user {
+            font-weight: 600;
+            color: #ff6b35;
+            font-size: 14px;
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .message-time {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            font-size: 12px;
+            transition: color 0.3s ease;
+            padding: 0;
+        }
+
+        .delete-btn:hover {
+            color: #ef4444;
+        }
+
+        .message-text {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 14px;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            border-top: 1px solid rgba(255, 107, 53, 0.2);
+            background: rgba(10, 10, 10, 0.5);
+        }
+
+        .auth-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: rgba(255, 255, 255, 0.6);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .auth-tab.active {
+            background: rgba(255, 107, 53, 0.2);
+            border-color: #ff6b35;
+            color: #ff6b35;
+        }
+
+        .auth-form {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .auth-form.active {
+            display: flex;
+        }
+
+        .auth-input {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: white;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .auth-input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .auth-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .auth-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: 1px solid #ff6b35;
+            color: #ff6b35;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .auth-btn:hover:not(:disabled) {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .auth-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .auth-error, .auth-success {
+            font-size: 12px;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .auth-error {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .auth-success {
+            color: #4ade80;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.3);
+        }
+
+        .logged-in-user {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(255, 107, 53, 0.1);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .user-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .user-name {
+            color: #ff6b35;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .user-email {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 11px;
+        }
+
+        .logout-btn {
+            padding: 8px 16px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.7);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .logout-btn:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            color: white;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #ff6b35;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .send-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: 1px solid #ff6b35;
+            color: #ff6b35;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .chart-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .empty-chat {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+            text-align: center;
+            padding: 40px;
+            gap: 10px;
+        }
+
+        .connection-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .status-connected {
+            background: rgba(74, 222, 128, 0.2);
+            color: #4ade80;
+            border: 1px solid #4ade80;
+        }
+
+        .status-disconnected {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid #ef4444;
+        }
+
+        .status-connecting {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            border: 1px solid #fbbf24;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: transparent;
+            transition: all 0.6s ease;
+            border-left: 1px solid rgba(255, 107, 53, 0.1);
+            padding-left: 35px;
+            position: relative;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1px;
+            height: 0;
+            background: linear-gradient(180deg, #ff6b35, transparent);
+            transition: height 0.6s ease;
+        }
+
+        .feature-card:hover::before {
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateX(15px);
+        }
+
+        .feature-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 25px;
+            color: #ff6b35;
+            transition: all 0.4s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.15) rotate(10deg);
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 18px;
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .feature-card p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .tokenomics {
+            background: transparent;
+            border-top: 1px solid rgba(255, 107, 53, 0.1);
+            border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .token-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .token-card {
+            background: transparent;
+            padding: 45px 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border-right: 1px solid rgba(255, 107, 53, 0.1);
+            position: relative;
+        }
+
+        .token-card:last-child {
+            border-right: none;
+        }
+
+        .token-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ff6b35, transparent);
+            transition: width 0.4s ease;
+        }
+
+        .token-card:hover::before {
+            width: 100%;
+        }
+
+        .token-card:hover {
+            background: rgba(255, 107, 53, 0.03);
+        }
+
+        .token-number {
+            font-size: 48px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ff6b35, #f7931e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+        }
+
+        .token-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .roadmap-timeline {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(180deg, transparent, #ff6b35, transparent);
+            transform: translateX(-50%);
+        }
+
+        .roadmap-item {
+            position: relative;
+            margin-bottom: 80px;
+            width: calc(50% - 50px);
+            transition: all 0.6s ease;
+        }
+
+        .roadmap-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+            padding-right: 50px;
+        }
+
+        .roadmap-item:nth-child(even) {
+            left: calc(50% + 50px);
+            padding-left: 50px;
+        }
+
+        .roadmap-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .roadmap-dot {
+            position: absolute;
+            top: 25px;
+            width: 14px;
+            height: 14px;
+            background: #ff6b35;
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.8);
+            animation: pulse-dot 3s infinite;
+            border: 3px solid #0a0a0a;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { 
+                box-shadow: 0 0 30px rgba(255, 107, 53, 0.8);
+            }
+            50% { 
+                box-shadow: 0 0 50px rgba(255, 107, 53, 1);
+            }
+        }
+
+        .roadmap-item:nth-child(odd) .roadmap-dot {
+            right: -7px;
+        }
+
+        .roadmap-item:nth-child(even) .roadmap-dot {
+            left: -7px;
+        }
+
+        .roadmap-phase {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ff6b35;
+            margin-bottom: 18px;
+            text-transform: uppercase;
+        }
+
+        .roadmap-content p {
+            font-size: 16px;
+            line-height: 2;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .footer {
+            background: transparent;
+            padding: 100px 80px 50px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 107, 53, 0.1);
+        }
+
+        .footer h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .footer p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            background: transparent;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+
+        .social-btn:hover {
+            border-color: #ff6b35;
+            color: #ff6b35;
+            transform: translateY(-8px);
+        }
+
+        .copyright {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid #ff6b35;
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 10px 50px rgba(255, 107, 53, 0.5);
+            transform: translateY(200%);
+            transition: transform 0.5s ease;
+            z-index: 10001;
+            font-weight: 500;
+            letter-spacing: 1px;
+            backdrop-filter: blur(20px);
+            border-radius: 4px;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+        }
+
+        @media (max-width: 1024px) {
+            .chat-chart-section {
+                grid-template-columns: 1fr;
+            }
+
+            .roadmap-timeline::before {
+                left: 25px;
+            }
+            
+            .roadmap-item {
+                width: calc(100% - 70px);
+                left: 70px !important;
+                text-align: left !important;
+                padding-right: 0 !important;
+                padding-left: 0 !important;
+            }
+            
+            .roadmap-item:nth-child(odd) .roadmap-dot,
+            .roadmap-item:nth-child(even) .roadmap-dot {
+                left: -32px;
+                right: auto;
+            }
+
+            .pizza-drawing {
+                width: 180px;
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                cursor: auto;
+            }
+
+            .custom-cursor, .cursor-trail {
+                display: none;
+            }
+
+            nav {
+                padding: 20px 25px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 120px 25px 80px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .section {
+                padding: 60px 25px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .chat-container, .chart-container {
+                height: 500px;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .token-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .token-card {
+                border-right: none;
+                border-bottom: 1px solid rgba(255, 107, 53, 0.1);
+            }
+            
+            .token-card:last-child {
+                border-bottom: none;
+            }
+
+            .footer {
+                padding: 60px 25px 30px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                min-width: auto;
+            }
+
+            .pizza-drawing {
+                width: 120px;
+                height: 120px;
+                top: 12%;
+                right: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="custom-cursor"></div>
+    <div class="grain-overlay"></div>
+    <div class="particles-container" id="particles"></div>
+    <div class="pizza-slice-animation" id="pizzaSlices"></div>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon">
+                <img src="https://i.postimg.cc/MHNmy8sD/IMG-6490.jpg" alt="Slice Coin Logo">
+            </div>
+            <span>Slice Coin <span class="ticker">$SLICE</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#community">Community</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#tokenomics">Tokenomics</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-glow"></div>
+        
+        <svg class="pizza-drawing" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle class="pizza-circle" cx="100" cy="100" r="80"/>
+            <line class="pizza-slice-draw" x1="100" y1="100" x2="180" y2="100"/>
+            <line class="pizza-slice-draw" x1="100" y1="100" x2="156" y2="156"/>
+            <line class="pizza-slice-draw" x1="100" y1="100" x2="100" y2="180"/>
+            <line class="pizza-slice-draw" x1="100" y1="100" x2="44" y2="156"/>
+            <line class="pizza-slice-draw" x1="100" y1="100" x2="20" y2="100"/>
+            <line class="pizza-slice-draw" x1="100" y1="100" x2="44" y2="44"/>
+            <line class="pizza-slice-draw" x1="100" y1="100" x2="100" y2="20"/>
+            <line class="pizza-slice-draw" x1="100" y1="100" x2="156" y2="44"/>
+        </svg>
+
+        <h1>SLICE COIN</h1>
+        <p class="hero-subtitle">One Giant Pizza for Everyone</p>
+        <p class="hero-description">$SLICE is a community experiment about sharing and good vibes -- each token is a symbolic slice of the biggest pizza on Solana. No roadmap, no promises, just cheese and laughter 🍕😄<br><br>Created for fun, not for profit -- enjoy your slice responsibly!</p>
+        
+        <div class="cta-container">
+            <div class="ca-container" onclick="copyCA()">
+                <div class="ca-label">Contract Address (Tap to Copy)</div>
+                <div class="ca-address">Carc9neER5epuAW1Ze8vG1DoAqXARgS7FEw2D1hKpump</div>
+            </div>
+            
+            <div class="cta-buttons">
+                <a href="https://pump.fun/Carc9neER5epuAW1Ze8vG1DoAqXARgS7FEw2D1hKpump" class="btn btn-primary" target="_blank">Buy $SLICE</a>
+                <a href="https://t.me/+WNrC_6UXhtliNGFk" class="btn btn-secondary" target="_blank">Join Community</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="community" class="section">
+        <h2 class="section-title">Community Hub</h2>
+        <div class="chat-chart-section">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>🍕 Slice Chat</h3>
+                    <div class="online-count">
+                        <span class="online-indicator"></span>
+                        <span id="onlineCount">Connecting...</span>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="empty-chat">
+                        <div>Welcome to Slice Chat! 🍕</div>
+                        <div class="connection-status status-connecting" id="connectionStatus">Connecting to Firebase...</div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <div class="auth-container" id="authContainer">
+                        <div class="auth-tabs">
+                            <button class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                            <button class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+                        </div>
+                        
+                        <div class="auth-form active" id="loginForm">
+                            <input type="email" class="auth-input" id="loginEmail" placeholder="Email">
+                            <input type="password" class="auth-input" id="loginPassword" placeholder="Password">
+                            <button class="auth-btn" onclick="loginUser()" id="loginBtn">Login</button>
+                            <div class="auth-error" id="loginError" style="display: none;"></div>
+                        </div>
+                        
+                        <div class="auth-form" id="signupForm">
+                            <input type="text" class="auth-input" id="signupUsername" placeholder="Username" maxlength="20">
+                            <input type="email" class="auth-input" id="signupEmail" placeholder="Email">
+                            <input type="password" class="auth-input" id="signupPassword" placeholder="Password (min 6 characters)">
+                            <button class="auth-btn" onclick="signupUser()" id="signupBtn">Create Account</button>
+                            <div class="auth-error" id="signupError" style="display: none;"></div>
+                            <div class="auth-success" id="signupSuccess" style="display: none;"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="loggedInContainer" style="display: none;">
+                        <div class="logged-in-user">
+                            <div class="user-info">
+                                <span class="user-name" id="currentUsername"></span>
+                                <span class="user-email" id="currentUserEmail"></span>
+                            </div>
+                            <button class="logout-btn" onclick="logoutUser()">Logout</button>
+                        </div>
+                        <div class="chat-input-wrapper">
+                            <input type="text" class="chat-input" id="messageInput" placeholder="Share your slice thoughts..." maxlength="500">
+                            <button class="send-btn" onclick="sendMessage()" id="sendBtn">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-header">
+                    <h3>📊 Live Chart</h3>
+                </div>
+                <iframe class="chart-iframe" src="https://dexscreener.com/solana/Carc9neER5epuAW1Ze8vG1DoAqXARgS7FEw2D1hKpump?embed=1&theme=dark"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section">
+        <h2 class="section-title">Why $SLICE?</h2>
+        <div class="features">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-users"></i></div>
+                <h3>Community First</h3>
+                <p>A social experiment about sharing and good vibes. Every holder gets their slice of the biggest pizza on Solana.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-pizza-slice"></i></div>
+                <h3>Symbolic Slices</h3>
+                <p>Each token represents a symbolic slice of our giant pizza. Built on Solana for fast, low-cost transactions.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                <h3>Pure Fun</h3>
+                <p>No roadmap, no promises. Just cheese, laughter, and good vibes. Created for fun, not for profit.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-eye"></i></div>
+                <h3>Transparent</h3>
+                <p>Creator owns ~1% of supply (kept visible for transparency). Everything is on-chain and verifiable.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-smile"></i></div>
+                <h3>Good Vibes Only</h3>
+                <p>Join a community that values laughter and sharing. Together we create the best pizza party on Solana.</p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-hands-helping"></i></div>
+                <h3>Share the Love</h3>
+                <p>It's about sharing, community, and having fun together. Get your slice and spread the good vibes.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="tokenomics" class="section tokenomics">
+        <h2 class="section-title">Tokenomics</h2>
+        <div class="token-grid">
+            <div class="token-card">
+                <div class="token-number">1B</div>
+                <div class="token-label">Total Supply</div>
+            </div>
+            <div class="token-card">
+                <div class="token-number">99%</div>
+                <div class="token-label">community</div>
+            </div>
+            <div class="token-card">
+                <div class="token-number">1%</div>
+                <div class="token-label">Creator/Dev</div>
+            </div>
+            <div class="token-card">
+                <div class="token-number">0%</div>
+                <div class="token-label">Tax</div>
+            </div>
+            <div class="token-card">
+                <div class="token-number">100%</div>
+                <div class="token-label">Total</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="roadmap" class="section">
+        <h2 class="section-title">The Pizza Journey</h2>
+        <div class="roadmap-timeline">
+            <div class="roadmap-item">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <div class="roadmap-phase">Phase 1: The Dough</div>
+                    <p>Contract creation • Community building • Website launch • First slices distributed • Good vibes spreading</p>
+                </div>
+            </div>
+            
+            <div class="roadmap-item">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <div class="roadmap-phase">Phase 2: The Sauce</div>
+                    <p>Growing the family • More pizza lovers • Community memes • Fun events • Spreading laughter across Solana</p>
+                </div>
+            </div>
+            
+            <div class="roadmap-item">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <div class="roadmap-phase">Phase 3: The Cheese</div>
+                    <p>Maximum good vibes • Pizza parties • Community surprises • More laughter • Just enjoying the ride together</p>
+                </div>
+            </div>
+            
+            <div class="roadmap-item">
+                <div class="roadmap-dot"></div>
+                <div class="roadmap-content">
+                    <div class="roadmap-phase">Phase 4: Fully Baked</div>
+                    <p>Living the dream • One giant pizza shared by all • Pure community magic • Cheese, laughter, and memories forever 🍕</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <h2>Get Your Slice!</h2>
+        <p>Join the biggest pizza party on Solana -- Good vibes only 🍕</p>
+        
+        <div class="cta-buttons">
+            <a href="https://pump.fun/Carc9neER5epuAW1Ze8vG1DoAqXARgS7FEw2D1hKpump" class="btn btn-primary" target="_blank">Buy $SLICE</a>
+            <a href="https://t.me/+WNrC_6UXhtliNGFk" class="btn btn-secondary" target="_blank">Join Community</a>
+        </div>
+        
+        <div class="social-links">
+            <a href="https://t.me/+WNrC_6UXhtliNGFk" target="_blank" class="social-btn"><i class="fab fa-telegram"></i></a>
+            <a href="https://pump.fun/Carc9neER5epuAW1Ze8vG1DoAqXARgS7FEw2D1hKpump" target="_blank" class="social-btn"><i class="fas fa-coins"></i></a>
+            <a href="#" class="social-btn" onclick="showComingSoon(event, 'Twitter')"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-btn" onclick="showComingSoon(event, 'Discord')"><i class="fab fa-discord"></i></a>
+        </div>
+        
+        <div class="copyright">
+            © 2024 Slice Coin. Created for fun, not for profit. Enjoy your slice responsibly! 🍕
+        </div>
+    </footer>
+
+    <div class="toast" id="toast">Contract Address Copied!</div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+
+    <script>
+        // Custom cursor for desktop only
+        if (window.innerWidth > 768) {
+            const cursor = document.querySelector('.custom-cursor');
+            let mouseX = 0, mouseY = 0;
+            let cursorX = 0, cursorY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function animateCursor() {
+                cursorX += (mouseX - cursorX) * 0.15;
+                cursorY += (mouseY - cursorY) * 0.15;
+                cursor.style.left = cursorX + 'px';
+                cursor.style.top = cursorY + 'px';
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            // Cursor trails
+            let trails = [];
+            for (let i = 0; i < 12; i++) {
+                const trail = document.createElement('div');
+                trail.className = 'cursor-trail';
+                document.body.appendChild(trail);
+                trails.push({ element: trail, x: 0, y: 0 });
+            }
+
+            let trailIndex = 0;
+            document.addEventListener('mousemove', (e) => {
+                const trail = trails[trailIndex];
+                trail.element.style.left = e.clientX + 'px';
+                trail.element.style.top = e.clientY + 'px';
+                trail.element.style.opacity = '0.5';
+                
+                setTimeout(() => {
+                    trail.element.style.opacity = '0';
+                }, 120);
+                
+                trailIndex = (trailIndex + 1) % trails.length;
+            });
+        }
+
+        // Particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = window.innerWidth > 768 ? 60 : 30;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.width = Math.random() * 5 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.top = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 25 + 's';
+            particle.style.animationDuration = (Math.random() * 15 + 20) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Floating pizza slices
+        const pizzaSlicesContainer = document.getElementById('pizzaSlices');
+        const sliceCount = window.innerWidth > 768 ? 8 : 4;
+        
+        function createPizzaSlice() {
+            const slice = document.createElement('div');
+            slice.className = 'floating-slice';
+            slice.innerHTML = '<i class="fas fa-pizza-slice" style="font-size: 40px; color: #ff6b35;"></i>';
+            slice.style.left = Math.random() * 100 + '%';
+            slice.style.animationDelay = Math.random() * 15 + 's';
+            slice.style.animationDuration = (Math.random() * 5 + 10) + 's';
+            pizzaSlicesContainer.appendChild(slice);
+            
+            setTimeout(() => {
+                slice.remove();
+                createPizzaSlice();
+            }, 15000);
+        }
+        
+        for (let i = 0; i < sliceCount; i++) {
+            setTimeout(() => createPizzaSlice(), i * 2000);
+        }
+
+        // Interactive particles on mouse move (desktop only)
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                if (Math.random() > 0.85) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.width = '8px';
+                    particle.style.height = '8px';
+                    particle.style.left = e.clientX + 'px';
+                    particle.style.top = e.clientY + 'px';
+                    particle.style.position = 'fixed';
+                    particle.style.pointerEvents = 'none';
+                    particle.style.zIndex = '9997';
+                    document.body.appendChild(particle);
+                    
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 2500);
+                }
+            });
+        }
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxElements = document.querySelectorAll('.hero-glow');
+            parallaxElements.forEach(el => {
+                el.style.transform = `translate(-50%, -50%) scale(${1 + scrolled * 0.0005})`;
+            });
+        });
+
+        // Animate elements on scroll
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .token-card, .roadmap-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'all 1s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(el);
+        });
+
+        // Magnetic effect for buttons (desktop only)
+        if (window.innerWidth > 768) {
+            document.querySelectorAll('.btn, .social-btn').forEach(btn => {
+                btn.addEventListener('mousemove', function(e) {
+                    const rect = this.getBoundingClientRect();
+                    const x = e.clientX - rect.left - rect.width / 2;
+                    const y = e.clientY - rect.top - rect.height / 2;
+                    
+                    this.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translate(0, 0)';
+                });
+            });
+
+            // 3D tilt effect for feature cards
+            document.querySelectorAll('.feature-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = (y - centerY) / 15;
+                    const rotateY = (centerX - x) / 15;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateX(15px)`;
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateX(0)';
+                });
+            });
+        }
+
+        // Add ripple effect on click
+        document.querySelectorAll('.btn, .ca-container, .social-btn').forEach(element => {
+            element.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 107, 53, 0.4)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.7s ease-out';
+                ripple.style.pointerEvents = 'none';
+                
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 700);
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Touch interaction for mobile
+        document.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = '25px';
+            particle.style.height = '25px';
+            particle.style.background = 'radial-gradient(circle, rgba(255,107,53,0.7) 0%, rgba(255,107,53,0) 70%)';
+            particle.style.borderRadius = '50%';
+            particle.style.left = touch.clientX - 12.5 + 'px';
+            particle.style.top = touch.clientY - 12.5 + 'px';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '9999';
+            particle.style.animation = 'touchEffect 1.2s ease-out forwards';
+            document.body.appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 1200);
+        });
+
+        const touchStyle = document.createElement('style');
+        touchStyle.textContent = `
+            @keyframes touchEffect {
+                0% {
+                    transform: scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(touchStyle);
+
+        // Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDYELSVvKY95A6-9OK5ptu1TZeUBTO51eM",
+            authDomain: "slicecoinchat.firebaseapp.com",
+            databaseURL: "https://slicecoinchat-default-rtdb.firebaseio.com",
+            projectId: "slicecoinchat",
+            storageBucket: "slicecoinchat.firebasestorage.app",
+            messagingSenderId: "916614817476",
+            appId: "1:916614817476:web:5376d866c469000b614b91"
+        };
+
+        let app, database, auth, messagesRef, usersRef;
+        let currentUser = null;
+        let currentUserData = null;
+        let isConnected = false;
+
+        async function initFirebase() {
+            try {
+                app = firebase.initializeApp(firebaseConfig);
+                database = firebase.database();
+                auth = firebase.auth();
+                
+                await database.ref('.info/connected').once('value');
+                
+                messagesRef = database.ref('messages');
+                usersRef = database.ref('users');
+
+                auth.onAuthStateChanged((user) => {
+                    if (user) {
+                        currentUser = user;
+                        loadUserData(user.uid);
+                    } else {
+                        currentUser = null;
+                        currentUserData = null;
+                        showAuthContainer();
+                    }
+                });
+
+                const connectedRef = database.ref('.info/connected');
+                connectedRef.on('value', (snapshot) => {
+                    isConnected = snapshot.val() === true;
+                    updateConnectionStatus();
+                });
+
+                messagesRef.orderByChild('timestamp').limitToLast(50).on('child_added', (snapshot) => {
+                    const message = snapshot.val();
+                    if (message) {
+                        addMessageToUI({...message, id: snapshot.key});
+                    }
+                });
+
+                messagesRef.on('child_removed', (snapshot) => {
+                    removeMessageFromUI(snapshot.key);
+                });
+
+                updateConnectionStatus(true);
+            } catch (error) {
+                console.error('Firebase initialization error:', error);
+                showFirebaseConfigError();
+            }
+        }
+
+        function showFirebaseConfigError() {
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = `
+                <div class="empty-chat">
+                    <div style="color: #ef4444; font-size: 16px; margin-bottom: 10px;">⚠️ Chat Service Unavailable</div>
+                    <div>Firebase authentication is not properly configured.</div>
+                </div>
+            `;
+            
+            document.getElementById('connectionStatus').className = 'connection-status status-disconnected';
+            document.getElementById('connectionStatus').textContent = '⚠️ Configuration Error';
+            document.getElementById('onlineCount').textContent = 'Offline';
+        }
+
+        async function loadUserData(uid) {
+            try {
+                const snapshot = await usersRef.child(uid).once('value');
+                currentUserData = snapshot.val();
+                if (currentUserData) {
+                    showLoggedInContainer();
+                }
+            } catch (error) {
+                console.error('Error loading user data:', error);
+            }
+        }
+
+        function switchAuthTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+            
+            document.getElementById('loginError').style.display = 'none';
+            document.getElementById('signupError').style.display = 'none';
+            document.getElementById('signupSuccess').style.display = 'none';
+            
+            if (tab === 'login') {
+                document.querySelector('.auth-tab:first-child').classList.add('active');
+                document.getElementById('loginForm').classList.add('active');
+            } else {
+                document.querySelector('.auth-tab:last-child').classList.add('active');
+                document.getElementById('signupForm').classList.add('active');
+            }
+        }
+
+        async function signupUser() {
+            const username = document.getElementById('signupUsername').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const errorEl = document.getElementById('signupError');
+            const successEl = document.getElementById('signupSuccess');
+            const btn = document.getElementById('signupBtn');
+
+            errorEl.style.display = 'none';
+            successEl.style.display = 'none';
+
+            if (!username || username.length < 2) {
+                errorEl.textContent = 'Username must be at least 2 characters';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+                errorEl.textContent = 'Username can only contain letters, numbers, and underscores';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            if (!email || !email.includes('@')) {
+                errorEl.textContent = 'Please enter a valid email';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            if (!password || password.length < 6) {
+                errorEl.textContent = 'Password must be at least 6 characters';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Creating Account...';
+
+            try {
+                const usernamesRef = database.ref('usernames/' + username.toLowerCase());
+                const usernameSnapshot = await usernamesRef.once('value');
+                
+                if (usernameSnapshot.exists()) {
+                    errorEl.textContent = 'Username is already taken';
+                    errorEl.style.display = 'block';
+                    btn.disabled = false;
+                    btn.textContent = 'Create Account';
+                    return;
+                }
+
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                const user = userCredential.user;
+
+                await usersRef.child(user.uid).set({
+                    username: username,
+                    email: email,
+                    createdAt: Date.now()
+                });
+
+                await usernamesRef.set(user.uid);
+
+                document.getElementById('signupUsername').value = '';
+                document.getElementById('signupEmail').value = '';
+                document.getElementById('signupPassword').value = '';
+
+                successEl.textContent = 'Account created successfully! Welcome to Slice Chat 🍕';
+                successEl.style.display = 'block';
+                
+                showToast('Account created successfully! Welcome 🍕');
+
+            } catch (error) {
+                console.error('Signup error:', error);
+                let errorMessage = 'Failed to create account';
+                
+                if (error.code === 'auth/email-already-in-use') {
+                    errorMessage = 'Email is already registered';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMessage = 'Invalid email address';
+                } else if (error.code === 'auth/weak-password') {
+                    errorMessage = 'Password is too weak';
+                } else if (error.message) {
+                    errorMessage = error.message;
+                }
+                
+                errorEl.textContent = errorMessage;
+                errorEl.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Create Account';
+            }
+        }
+
+        async function loginUser() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            const errorEl = document.getElementById('loginError');
+            const btn = document.getElementById('loginBtn');
+
+            errorEl.style.display = 'none';
+
+            if (!email || !email.includes('@')) {
+                errorEl.textContent = 'Please enter a valid email';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            if (!password) {
+                errorEl.textContent = 'Please enter your password';
+                errorEl.style.display = 'block';
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Logging in...';
+
+            try {
+                await auth.signInWithEmailAndPassword(email, password);
+                showToast('Welcome back! 🍕');
+                
+                document.getElementById('loginEmail').value = '';
+                document.getElementById('loginPassword').value = '';
+            } catch (error) {
+                console.error('Login error:', error);
+                let errorMessage = 'Failed to login';
+                
+                if (error.code === 'auth/user-not-found') {
+                    errorMessage = 'No account found with this email';
+                } else if (error.code === 'auth/wrong-password') {
+                    errorMessage = 'Incorrect password';
+                } else if (error.code === 'auth/invalid-credential') {
+                    errorMessage = 'Invalid email or password';
+                } else if (error.message) {
+                    errorMessage = error.message;
+                }
+                
+                errorEl.textContent = errorMessage;
+                errorEl.style.display = 'block';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Login';
+            }
+        }
+
+        async function logoutUser() {
+            try {
+                await auth.signOut();
+                showToast('Logged out successfully');
+            } catch (error) {
+                console.error('Logout error:', error);
+                showToast('Failed to logout');
+            }
+        }
+
+        function showAuthContainer() {
+            document.getElementById('authContainer').style.display = 'block';
+            document.getElementById('loggedInContainer').style.display = 'none';
+        }
+
+        function showLoggedInContainer() {
+            document.getElementById('authContainer').style.display = 'none';
+            document.getElementById('loggedInContainer').style.display = 'block';
+            document.getElementById('currentUsername').textContent = currentUserData.username;
+            document.getElementById('currentUserEmail').textContent = currentUserData.email;
+        }
+
+        function updateConnectionStatus(initialized = false, errorMsg = '') {
+            const statusEl = document.getElementById('connectionStatus');
+            const countEl = document.getElementById('onlineCount');
+            
+            if (errorMsg) {
+                statusEl.className = 'connection-status status-disconnected';
+                statusEl.textContent = '⚠️ Connection Error';
+                countEl.textContent = 'Offline';
+            } else if (!initialized) {
+                statusEl.className = 'connection-status status-connecting';
+                statusEl.textContent = 'Connecting...';
+                countEl.textContent = 'Connecting';
+            } else if (isConnected) {
+                statusEl.className = 'connection-status status-connected';
+                statusEl.textContent = '✓ Connected';
+                countEl.textContent = 'Live';
+            } else {
+                statusEl.className = 'connection-status status-disconnected';
+                statusEl.textContent = 'Disconnected';
+                countEl.textContent = 'Offline';
+            }
+        }
+
+        function addMessageToUI(message) {
+            const container = document.getElementById('chatMessages');
+            const emptyChat = container.querySelector('.empty-chat');
+            if (emptyChat) emptyChat.remove();
+
+            const messageEl = document.createElement('div');
+            messageEl.className = 'message';
+            messageEl.id = 'msg-' + message.id;
+            
+            const isOwnMessage = currentUser && message.userId === currentUser.uid;
+            const deleteBtn = isOwnMessage ? 
+                `<button class="delete-btn" onclick="deleteMessage('${message.id}')">
+                    <i class="fas fa-trash"></i>
+                </button>` : '';
+
+            messageEl.innerHTML = `
+                <div class="message-header">
+                    <span class="message-user">${escapeHtml(message.username)}</span>
+                    <div class="message-actions">
+                        <span class="message-time">${formatTime(message.timestamp)}</span>
+                        ${deleteBtn}
+                    </div>
+                </div>
+                <div class="message-text">${escapeHtml(message.text)}</div>
+            `;
+            
+            container.appendChild(messageEl);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function removeMessageFromUI(messageId) {
+            const messageEl = document.getElementById('msg-' + messageId);
+            if (messageEl) messageEl.remove();
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            const now = new Date();
+            const diff = now - date;
+            
+            if (diff < 60000) return 'just now';
+            if (diff < 3600000) return Math.floor(diff / 60000) + 'm ago';
+            if (diff < 86400000) return Math.floor(diff / 3600000) + 'h ago';
+            return date.toLocaleDateString();
+        }
+
+        async function sendMessage() {
+            if (!currentUser || !currentUserData || !isConnected) {
+                showToast('Please login to send messages');
+                return;
+            }
+            
+            const input = document.getElementById('messageInput');
+            const text = input.value.trim();
+            
+            if (!text) return;
+
+            const sendBtn = document.getElementById('sendBtn');
+            sendBtn.disabled = true;
+
+            const message = {
+                userId: currentUser.uid,
+                username: currentUserData.username,
+                text: text,
+                timestamp: Date.now()
+            };
+
+            try {
+                await messagesRef.push(message);
+                input.value = '';
+            } catch (error) {
+                console.error('Send error:', error);
+                showToast('Failed to send message. Please try again.');
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        async function deleteMessage(messageId) {
+            if (!currentUser || !isConnected) return;
+            
+            try {
+                const messageSnapshot = await messagesRef.child(messageId).once('value');
+                const message = messageSnapshot.val();
+                
+                if (message && message.userId === currentUser.uid) {
+                    await messagesRef.child(messageId).remove();
+                    showToast('Message deleted');
+                } else {
+                    showToast('You can only delete your own messages');
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
+                showToast('Failed to delete message');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initFirebase();
+
+            const inputs = ['loginEmail', 'loginPassword', 'signupUsername', 'signupEmail', 'signupPassword', 'messageInput'];
+            inputs.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            if (id === 'loginPassword') loginUser();
+                            else if (id === 'signupPassword') signupUser();
+                            else if (id === 'messageInput') sendMessage();
+                        }
+                    });
+                }
+            });
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        function copyCA() {
+            const ca = 'Carc9neER5epuAW1Ze8vG1DoAqXARgS7FEw2D1hKpump';
+            navigator.clipboard.writeText(ca).then(() => {
+                showToast('Contract Address Copied!');
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = ca;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('Contract Address Copied!');
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function showComingSoon(event, platform) {
+            event.preventDefault();
+            showToast(platform + ' - Coming Soon! 🚀');
+        }
+    </script>
+</body>
+</html>
